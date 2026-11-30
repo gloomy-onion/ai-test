@@ -1,6 +1,6 @@
 'use client';
 
-import { SyntheticEvent, useState } from 'react';
+import { SyntheticEvent, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { createBrowserSupabase } from '@/shared/lib/supabase';
 import styles from './styles.module.scss';
@@ -52,6 +52,13 @@ export const Auth = () => {
   const [notice, setNotice] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    const oauthError = router.query.error;
+    if (typeof oauthError === 'string') {
+      setError(`Не удалось подключить GitHub: ${oauthError}`);
+    }
+  }, [router.query.error]);
 
   const supabase = createBrowserSupabase();
 

@@ -43,17 +43,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // Очистка одноразового конверта: состояние можно использовать ровно один раз.
   res.setHeader('Set-Cookie', serializeCookie(PKCE_COOKIE, '', 0));
 
-  const err = req.query.error;
-  if (typeof err === 'string') {
-    // пользователь отверг запрос или провайдер отверг параметры (invalid_request и пр.)
-    return fail(`provider_${err}`);
-  }
-
   const code = req.query.code;
   const state = req.query.state;
 
-  if (typeof code !== 'string' || typeof state !== 'string') return fail('missing_code_or_state');
+  if (typeof state !== 'string') return fail('missing_state');
   if (state !== bag.state) return fail('state_mismatch');
+
+  const err = req.query.error;
+  if (typeof err === 'string') {
+    // Даже отказ провайдера принимаем только для начатой нами попытки.
+    return fail(`provider_${err}`);
+  }
+
+  if (typeof code !== 'string') return fail('missing_code');
 
   try {
     const { clientId, clientSecret } = getServerConfig();

@@ -1,6 +1,13 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 
-const COOKIE_PH = process.env.OAUTH_COOKIE_PH ?? 'dev-fallback';
+const COOKIE_PH = process.env.OAUTH_COOKIE_PH;
+
+function getCookieSecret(): string {
+  if (!COOKIE_PH) {
+    throw new Error('OAUTH_COOKIE_PH must be configured');
+  }
+  return COOKIE_PH;
+}
 
 export const PKCE_COOKIE = 'gh_oauth_pkce';
 export const SESSION_COOKIE = 'gh_connected';
@@ -8,7 +15,7 @@ export const PKCE_MAX_AGE = 600; // 10 минут на весь flow
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 function sign(payload: string): string {
-  return createHmac('sha256', COOKIE_PH).update(payload).digest('base64url');
+  return createHmac('sha256', getCookieSecret()).update(payload).digest('base64url');
 }
 
 export function serializeCookie(name: string, value: object | string, maxAge: number): string {
