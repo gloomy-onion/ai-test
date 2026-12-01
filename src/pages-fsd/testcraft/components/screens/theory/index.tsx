@@ -75,6 +75,10 @@ export const TheoryScreen = () => {
         ))}
       </div>
 
+      <a className={styles.oauthGuideLink} href="/oauth-guide.md" target="_blank" rel="noreferrer">
+        Открыть шпаргалку к митингу: OAuth 2.0 + PKCE, роли, запросы и эксперименты →
+      </a>
+
       <div className={styles.theoryChatBox}>
         <div className={styles.theoryChatHeader}>
           <span className={styles.theoryChatDot} />

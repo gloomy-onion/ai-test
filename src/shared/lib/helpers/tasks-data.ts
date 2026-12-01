@@ -2207,6 +2207,12 @@ Push-уведомления о статусе заказа (например, "�
 ];
 export const THEORY_TOPICS: TheoryTopic[] = [
   {
+    icon: '🔑',
+    title: 'OAuth 2.0 и PKCE',
+    desc: 'Ручной GitHub flow и план экспериментов',
+    q: `Объясни OAuth 2.0 Authorization Code Flow с PKCE на примере ручного подключения GitHub в этом проекте. Укажи роли Resource Owner, User Agent, Client, Authorization Server и Resource Server; endpoints GitHub; что идёт через браузер (front-channel), а что напрямую между backend и сервером (back-channel); назначение client_id, client_secret, redirect_uri, scope, state, code, access_token, code_verifier и code_challenge. Затем предложи безопасный план экспериментов: неверные redirect_uri и client_id, изменённый state, неверный code_verifier, повторное использование authorization code, запрос /user без токена и с невалидным токеном. Для каждого опиши ожидаемую ошибку и смысл проверки, но отделяй ожидаемое поведение от реально измеренного результата. Не утверждай, что эксперименты уже проведены.`,
+  },
+  {
     icon: '📋',
     title: 'Тест-кейс vs Чек-лист',
     desc: 'Когда использовать каждый формат',

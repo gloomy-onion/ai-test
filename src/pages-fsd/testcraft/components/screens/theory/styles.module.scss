@@ -27,6 +27,18 @@
   margin-bottom: 32px;
 }
 
+.oauthGuideLink {
+  display: inline-block;
+  margin: -12px 0 28px;
+  color: var(--accent2);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.oauthGuideLink:hover {
+  text-decoration: underline;
+}
+
 .theoryCard {
   background: var(--surface);
   border: 1px solid var(--border);

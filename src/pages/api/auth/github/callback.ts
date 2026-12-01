@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import {
   buildRedirectUri,
   exchangeCodeForToken,
+  fetchGithubEmails,
   fetchGithubUser,
   getServerConfig,
   OAuthError,
@@ -70,12 +71,13 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
 
     const gh = await fetchGithubUser(tokens.access_token);
+    const emails = gh.email ? [] : await fetchGithubEmails(tokens.access_token);
 
     const session: GhSession = {
       login: gh.login,
       name: gh.name,
       avatar_url: gh.avatar_url,
-      email: gh.email,
+      email: gh.email ?? emails[0] ?? null,
       html_url: gh.html_url,
       scope: tokens.scope,
       connected_at: new Date().toISOString(),
